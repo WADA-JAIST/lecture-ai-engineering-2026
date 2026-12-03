@@ -4,32 +4,34 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
-- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
+- STEP 3 の plan の最後の行：未実施。AWS の認証と S3 backend の準備ができず、plan は作成していません
+- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：未作成
 
 ```text
-
+未実施
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+- STEP 4 の apply の最後の行：未実施（`terraform apply` は実行していません）
+- STEP 4 の `cloudfront_distribution_id`：未発行
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：未実施（アプリ未デプロイ）
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：未実施（アプリ未デプロイ）
 
 ```text
-
+未実施
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：フロントエンドの `npm ci` と `npm run build`、Terraform の `fmt -check` と `validate` は成功しました。AWS SSO の設定は対話端末が使えず完了できず、state bucket 作成と AWS 操作は認証エラーで止まりました。Terraform のローカル検証では `terraform init -backend=false` を使いましたが、S3 backend の初期化はしていません。
+
+- AI ツールを使った箇所と、自分で確かめた範囲：Copilot SDK in VS Code を使ってコマンド実行と記録を行いました。成功・失敗の出力を確認し、plan・apply・アプリ動作確認が未実施であることを記録しました。
 
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
+- どこまで進んだか：宿題は未着手（演習は画面 build まで）
+- やったこと：フロントエンドをビルドし、Terraform の書式と設定をローカルで検証しました。AWS へのデプロイはしていません。
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
+- AI ツールを使った箇所と、自分で確かめた範囲：上記の実行記録を参照。
 - 気づき・疑問：
 
 ### 実装 の記録
@@ -74,6 +76,6 @@
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：済 / 後で行う（予定の時期：　　）
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- 片付けの状況：対象リソースなし（この実行では AWS リソースと state bucket を作成していません）
+- `terraform destroy` の最後の行：未実施。`terraform plan -destroy` は S3 backend の初期化が必要というエラーで停止しました
+- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：未実施。AWS 認証情報がなく、スクリプトは `NoCredentials` で停止しました
